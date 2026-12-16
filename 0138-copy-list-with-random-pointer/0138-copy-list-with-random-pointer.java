@@ -16,20 +16,26 @@ class Node {
 class Solution {
     public Node copyRandomList(Node head) {
         if(head==null) return null;
-        Map<Node, Node> map = new HashMap<>();
-        map.put(null, null);
         Node temp = head;
         while(temp!=null){
             Node copy = new Node(temp.val);
-            map.put(temp, copy);
-            temp = temp.next;
+            copy.next = temp.next;
+            temp.next = copy;
+            temp = temp.next.next;
         }
         temp = head;
         while(temp!=null){
-            map.get(temp).next = map.get(temp.next);
-            map.get(temp).random = map.get(temp.random);
-            temp = temp.next;
+            if(temp.random!=null) temp.next.random = temp.random.next;
+            temp = temp.next.next;
         }
-        return map.get(head);
+        temp = head;
+        Node dummy = new Node(-1);
+        dummy.next = head.next;
+        while(temp.next!=null){
+            Node next = temp.next;
+            temp.next = temp.next.next;
+            temp = next;
+        }
+        return dummy.next;
     }
 }
