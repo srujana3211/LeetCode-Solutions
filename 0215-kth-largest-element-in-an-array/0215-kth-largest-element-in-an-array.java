@@ -6,7 +6,7 @@ class Solution {
         return;
     }
     public int partition(int nums[], int l, int h){
-        int i = l+1, j = h;
+        int i = l, j = h;
         int pivot = nums[l];
         while(i<=j){
             while(i<=h && nums[i]>=pivot){
