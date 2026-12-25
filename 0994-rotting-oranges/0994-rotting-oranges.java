@@ -12,16 +12,18 @@ class Solution {
         int dc[] = {+1, 0, -1, 0};
         int n = grid.length, m = grid[0].length;
         Queue<Tuple> q = new LinkedList<>();
-        int i, j, ans =0;
+        int i, j, ans =0, total = 0;
         int vis[][] = new int[n][m];
         for(i=0; i<n; i++){
             for(j=0; j<m; j++){
+                if(grid[i][j]==1) total++;
                 if(grid[i][j]==2){
                     vis[i][j] = 1;
                     q.add(new Tuple(i, j, 0));
                 }
             }
         }
+        int ones=0;
         while(!q.isEmpty()){
             Tuple t = q.remove();
             int row = t.r, col = t.c;
@@ -30,16 +32,13 @@ class Solution {
                 int nc = col + dc[i];
                 ans = Math.max(ans, t.count);
                 if(nr>=0 && nr<n && nc>=0 && nc<m && grid[nr][nc]==1 && vis[nr][nc]==0){
+                    ones++;
                     q.add(new Tuple(nr, nc, t.count+1));
                     vis[nr][nc] = 1;
                 }
             }
         }
-        for(i=0; i<n; i++){
-            for(j=0; j<m; j++){
-                if(vis[i][j]==0 && grid[i][j]==1) return -1;
-            }
-        }
+        if(total!=ones) return -1;
         return ans;
     }
 }
