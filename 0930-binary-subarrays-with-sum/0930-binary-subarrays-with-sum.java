@@ -1,14 +1,22 @@
 class Solution {
     public int numSubarraysWithSum(int[] nums, int goal) {
-        Map<Integer, Integer> map = new HashMap<>();
-        map.put(0, 1);
-        int ans =0, i, n = nums.length, sum =0;
-        for(i=0; i<n; i++){
+        int i =0, n = nums.length, j = 0;
+        int sum = 0, ans =0;
+        int temp =0, ts =0;
+        while(i<n){
             sum += nums[i];
-            if(map.containsKey(sum-goal)){
-                ans += map.get(sum-goal);
+            while(sum>goal){
+                sum-= nums[j];
+                j++;
             }
-            map.put(sum, map.getOrDefault(sum, 0)+1);
+            temp = j;
+            ts = sum;
+            while(temp<=i && ts==goal){
+                ans++;
+                ts -= nums[temp];
+                temp++;
+            }
+            i++;
         }
         return ans;
     }
