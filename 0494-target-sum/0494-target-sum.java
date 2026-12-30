@@ -16,8 +16,8 @@ class Solution {
         for(i=0; i<n; i++){
             sum += nums[i];
         }
-        if(sum < Math.abs(target) || Math.abs(sum - target)%2!=0) return 0;
-        int t = Math.abs(sum - target)/2;
+        if(sum < Math.abs(target) || (sum - target)%2!=0) return 0;
+        int t = (sum - target)/2;
         int ans = helper(nums, t, 0, n);
         return ans;
     }
